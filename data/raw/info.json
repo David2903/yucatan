@@ -1,0 +1,373 @@
+{
+  "munic": {
+    "1": "ABALA",
+    "2": "ACANCEH",
+    "3": "AKIL",
+    "4": "BACA",
+    "5": "BOKOBA",
+    "6": "BUCTZOTZ",
+    "7": "CACALCHEN",
+    "8": "CALOTMUL",
+    "9": "CANSAHCAB",
+    "10": "CANTAMAYEC",
+    "11": "CELESTUN",
+    "12": "CENOTILLO",
+    "13": "CHACSINKIN",
+    "14": "CHANKOM",
+    "15": "CHAPAB",
+    "16": "CHEMAX",
+    "17": "CHICHIMILA",
+    "18": "CHICXULUB PUEBLO",
+    "19": "CHIKINDZONOT",
+    "20": "CHOCHOLA",
+    "21": "CHUMAYEL",
+    "22": "CONKAL",
+    "23": "CUNCUNUL",
+    "24": "CUZAMA",
+    "25": "DZAN",
+    "26": "DZEMUL",
+    "27": "DZIDZANTUN",
+    "28": "DZILAM DE BRAVO",
+    "29": "DZILAM GONZALEZ",
+    "30": "DZITAS",
+    "31": "DZONCAUICH",
+    "32": "ESPITA",
+    "33": "HALACHO",
+    "34": "HOCABA",
+    "35": "HOCTUN",
+    "36": "HOMUN",
+    "37": "HUHI",
+    "38": "HUNUCMA",
+    "39": "IXIL",
+    "40": "IZAMAL",
+    "41": "KANASIN",
+    "42": "KANTUNIL",
+    "43": "KAUA",
+    "44": "KINCHIL",
+    "45": "KOPOMA",
+    "46": "MAMA",
+    "47": "MANI",
+    "48": "MAXCANU",
+    "49": "MAYAPAN",
+    "50": "MERIDA",
+    "51": "MOCOCHA",
+    "52": "MOTUL",
+    "53": "MUNA",
+    "54": "MUXUPIP",
+    "55": "OPICHEN",
+    "56": "OXKUTZCAB",
+    "57": "PANABA",
+    "58": "PETO",
+    "59": "PROGRESO",
+    "60": "QUINTANA ROO",
+    "61": "RIO LAGARTOS",
+    "62": "SACALUM",
+    "63": "SAMAHIL",
+    "64": "SAN FELIPE",
+    "65": "SANAHCAT",
+    "66": "SANTA ELENA",
+    "67": "SEYE",
+    "68": "SINANCHE",
+    "69": "SOTUTA",
+    "70": "SUCILA",
+    "71": "SUDZAL",
+    "72": "SUMA",
+    "73": "TAHDZIU",
+    "74": "TAHMEK",
+    "75": "TEABO",
+    "76": "TECOH",
+    "77": "TEKAL DE VENEGAS",
+    "78": "TEKANTO",
+    "79": "TEKAX",
+    "80": "TEKIT",
+    "81": "TEKOM",
+    "82": "TELCHAC PUEBLO",
+    "83": "TELCHAC PUERTO",
+    "84": "TEMAX",
+    "85": "TEMOZON",
+    "86": "TEPAKAN",
+    "87": "TETIZ",
+    "88": "TEYA",
+    "89": "TICUL",
+    "90": "TIMUCUY",
+    "91": "TINUM",
+    "92": "TIXCACALCUPUL",
+    "93": "TIXKOKOB",
+    "94": "TIXMEHUAC",
+    "95": "TIXPEHUAL",
+    "96": "TIZIMIN",
+    "97": "TUNKAS",
+    "98": "TZUCACAB",
+    "99": "UAYMA",
+    "100": "UCU",
+    "101": "UMAN",
+    "102": "VALLADOLID",
+    "103": "XOCCHEL",
+    "104": "YAXCABA",
+    "105": "YAXKUKUL",
+    "106": "YOBAIN"
+  },
+  "cab_to_munis": {
+    "MERIDA": [
+      "MERIDA"
+    ],
+    "KANASIN": [
+      "KANASIN"
+    ],
+    "TECOH": [
+      "ACANCEH, CUZAMA, HOCABA, HOMUN, HUHI, KANASIN, SANAHCAT, TECOH, TIMUCUY, XOCCHEL"
+    ],
+    "UMAN": [
+      "ABALA, CHOCHOLA, KOPOMA, MUNA, OPICHEN, SACALUM, UMAN"
+    ],
+    "HUNUCMA": [
+      "CELESTUN, HALACHO, HUNUCMA, KINCHIL, MAXCANU, SAMAHIL, TETIZ, UCU"
+    ],
+    "PROGRESO": [
+      "CHICXULUB PUEBLO, CONKAL, DZEMUL, IXIL, MOCOCHA, PROGRESO, SINANCHE, TELCHAC PUEBLO, TELCHAC PUERTO"
+    ],
+    "MOTUL": [
+      "BACA, CACALCHEN, MOTUL, MUXUPIP, SEYE, SUMA, TAHMEK, TEYA, TIXKOKOB, TIXPEHUAL, YAXKUKUL"
+    ],
+    "IZAMAL": [
+      "BOKOBA, BUCTZOTZ, CANSAHCAB, CENOTILLO, DZIDZANTUN, DZILAM DE BRAVO, DZILAM GONZALEZ, DZONCAUICH, HOCTUN, IZAMAL, KANTUNIL, SUDZAL, TEKAL DE VENEGAS, TEKANTO, TEMAX, TEPAKAN, TUNKAS, YOBAIN"
+    ],
+    "TIZIMIN": [
+      "ESPITA, PANABA, RIO LAGARTOS, SAN FELIPE, SUCILA, TIZIMIN"
+    ],
+    "TEMOZON": [
+      "CALOTMUL, CANTAMAYEC, CHANKOM, CHEMAX, DZITAS, KAUA, QUINTANA ROO, SOTUTA, TEMOZON, TINUM, UAYMA, YAXCABA"
+    ],
+    "VALLADOLID": [
+      "CHICHIMILA, CHIKINDZONOT, CUNCUNUL, TEKOM, TIXCACALCUPUL, VALLADOLID"
+    ],
+    "TEKAX": [
+      "AKIL, CHACSINKIN, PETO, TAHDZIU, TEABO, TEKAX, TIXMEHUAC, TZUCACAB"
+    ],
+    "TICUL": [
+      "CHAPAB, CHUMAYEL, DZAN, MAMA, MANI, MAYAPAN, OXKUTZCAB, SANTA ELENA, TEKIT, TICUL"
+    ]
+  },
+  "dist_to_info": {
+    "12": {
+      "cabeceras": [],
+      "municipios": [
+        "ABALA",
+        "CHOCHOLA",
+        "KOPOMA",
+        "MUNA",
+        "OPICHEN",
+        "SACALUM",
+        "UMAN"
+      ]
+    },
+    "11": {
+      "cabeceras": [],
+      "municipios": [
+        "ACANCEH",
+        "CUZAMA",
+        "HOCABA",
+        "HOMUN",
+        "HUHI",
+        "KANASIN",
+        "SANAHCAT",
+        "TECOH",
+        "TIMUCUY",
+        "XOCCHEL"
+      ]
+    },
+    "20": {
+      "cabeceras": [],
+      "municipios": [
+        "AKIL",
+        "CHACSINKIN",
+        "PETO",
+        "TAHDZIU",
+        "TEABO",
+        "TEKAX",
+        "TIXMEHUAC",
+        "TZUCACAB"
+      ]
+    },
+    "15": {
+      "cabeceras": [],
+      "municipios": [
+        "BACA",
+        "CACALCHEN",
+        "MOTUL",
+        "MUXUPIP",
+        "SEYE",
+        "SUMA",
+        "TAHMEK",
+        "TEYA",
+        "TIXKOKOB",
+        "TIXPEHUAL",
+        "YAXKUKUL"
+      ]
+    },
+    "16": {
+      "cabeceras": [],
+      "municipios": [
+        "BOKOBA",
+        "BUCTZOTZ",
+        "CANSAHCAB",
+        "CENOTILLO",
+        "DZIDZANTUN",
+        "DZILAM DE BRAVO",
+        "DZILAM GONZALEZ",
+        "DZONCAUICH",
+        "HOCTUN",
+        "IZAMAL",
+        "KANTUNIL",
+        "SUDZAL",
+        "TEKAL DE VENEGAS",
+        "TEKANTO",
+        "TEMAX",
+        "TEPAKAN",
+        "TUNKAS",
+        "YOBAIN"
+      ]
+    },
+    "18": {
+      "cabeceras": [],
+      "municipios": [
+        "CALOTMUL",
+        "CANTAMAYEC",
+        "CHANKOM",
+        "CHEMAX",
+        "DZITAS",
+        "KAUA",
+        "QUINTANA ROO",
+        "SOTUTA",
+        "TEMOZON",
+        "TINUM",
+        "UAYMA",
+        "YAXCABA"
+      ]
+    },
+    "13": {
+      "cabeceras": [],
+      "municipios": [
+        "CELESTUN",
+        "HALACHO",
+        "HUNUCMA",
+        "KINCHIL",
+        "MAXCANU",
+        "SAMAHIL",
+        "TETIZ",
+        "UCU"
+      ]
+    },
+    "14": {
+      "cabeceras": [],
+      "municipios": [
+        "CHICXULUB PUEBLO",
+        "CONKAL",
+        "DZEMUL",
+        "IXIL",
+        "MOCOCHA",
+        "PROGRESO",
+        "SINANCHE",
+        "TELCHAC PUEBLO",
+        "TELCHAC PUERTO"
+      ]
+    },
+    "19": {
+      "cabeceras": [],
+      "municipios": [
+        "CHICHIMILA",
+        "CHIKINDZONOT",
+        "CUNCUNUL",
+        "TEKOM",
+        "TIXCACALCUPUL",
+        "VALLADOLID"
+      ]
+    },
+    "21": {
+      "cabeceras": [],
+      "municipios": [
+        "CHAPAB",
+        "CHUMAYEL",
+        "DZAN",
+        "MAMA",
+        "MANI",
+        "MAYAPAN",
+        "OXKUTZCAB",
+        "SANTA ELENA",
+        "TEKIT",
+        "TICUL"
+      ]
+    },
+    "17": {
+      "cabeceras": [],
+      "municipios": [
+        "ESPITA",
+        "PANABA",
+        "RIO LAGARTOS",
+        "SAN FELIPE",
+        "SUCILA",
+        "TIZIMIN"
+      ]
+    },
+    "10": {
+      "cabeceras": [],
+      "municipios": [
+        "KANASIN"
+      ]
+    },
+    "2": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "3": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "8": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "1": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "4": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "7": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "5": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "6": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    },
+    "9": {
+      "cabeceras": [],
+      "municipios": [
+        "MERIDA"
+      ]
+    }
+  }
+}

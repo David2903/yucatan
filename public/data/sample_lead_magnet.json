@@ -1,0 +1,257 @@
+{
+  "titulo": "\ud83d\uddfa\ufe0f Zonas Joya de Yucat\u00e1n - Reporte Beyo Tech",
+  "fecha": "2026-02-02",
+  "resumen": {
+    "total_secciones": 1122,
+    "zonas_joya_count": "38",
+    "score_promedio": 35.6,
+    "score_maximo": 85.3
+  },
+  "zonas_joya": [
+    {
+      "seccion_id": "0262",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 85.26199874494873,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 14.05416388,
+      "purchasing_power": 77.6824034334764,
+      "pobtot": 784.0,
+      "rank": "#1 \ud83d\udc8e"
+    },
+    {
+      "seccion_id": "0279",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 84.16,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 14.30582716,
+      "purchasing_power": 78.2,
+      "pobtot": 1379.0,
+      "rank": "#2 \ud83d\udc8e"
+    },
+    {
+      "seccion_id": "0272",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 83.34413253861213,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.8952618,
+      "purchasing_power": 77.42663656884876,
+      "pobtot": 1300.0,
+      "rank": "#3 \ud83d\udc8e"
+    },
+    {
+      "seccion_id": "0275",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 83.04044257933495,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.70950677,
+      "purchasing_power": 76.62337662337663,
+      "pobtot": 2955.0,
+      "rank": "#4"
+    },
+    {
+      "seccion_id": "0261",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 82.05536804340147,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.769529,
+      "purchasing_power": 74.75728155339806,
+      "pobtot": 4200.0,
+      "rank": "#5"
+    },
+    {
+      "seccion_id": "0280",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 81.30112007398971,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.98665403,
+      "purchasing_power": 74.6236559139785,
+      "pobtot": 1191.0,
+      "rank": "#6"
+    },
+    {
+      "seccion_id": "0317",
+      "nombre_zona": "Residencial Consolidado (Pob. Mayor)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 80.87036507482573,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.19825284,
+      "purchasing_power": 79.01639344262294,
+      "pobtot": 836.0,
+      "rank": "#7"
+    },
+    {
+      "seccion_id": "0307",
+      "nombre_zona": "Residencial Consolidado (Pob. Mayor)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 80.84634845951454,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.66734719,
+      "purchasing_power": 75.78947368421053,
+      "pobtot": 941.0,
+      "rank": "#8"
+    },
+    {
+      "seccion_id": "0298",
+      "nombre_zona": "Polo Din\u00e1mico (Alto Nivel Educativo y NSE)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 80.26699787575687,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.26354943,
+      "purchasing_power": 76.5906362545018,
+      "pobtot": 2654.0,
+      "rank": "#9"
+    },
+    {
+      "seccion_id": "0306",
+      "nombre_zona": "Residencial Consolidado (Pob. Mayor)",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "beyo_investment_score": 80.15782059465803,
+      "beyo_tier": "\ud83d\udc8e Zona Joya",
+      "education_level": 13.50952153,
+      "purchasing_power": 76.51245551601423,
+      "pobtot": 728.0,
+      "rank": "#10"
+    }
+  ],
+  "zonas_crecimiento": [
+    {
+      "seccion_id": "0572",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 78.91711229946524,
+      "connectivity_index": 45.520833333333336,
+      "education_level": 9.787631258,
+      "purchasing_power": 37.8125,
+      "pobtot": 1081.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0438",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 77.3529411764706,
+      "connectivity_index": 44.74637681159421,
+      "education_level": 9.270826129,
+      "purchasing_power": 38.04347826086957,
+      "pobtot": 1280.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0443",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 76.2566844919786,
+      "connectivity_index": 40.38647342995169,
+      "education_level": 9.532345538,
+      "purchasing_power": 31.594202898550726,
+      "pobtot": 1144.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0444",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 76.01158645276293,
+      "connectivity_index": 40.51825677267373,
+      "education_level": 9.263777174,
+      "purchasing_power": 29.681978798586574,
+      "pobtot": 969.0,
+      "oportunidad": "\ud83d\udd0d Potencial por explorar"
+    },
+    {
+      "seccion_id": "0445",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 75.72638146167559,
+      "connectivity_index": 40.74074074074074,
+      "education_level": 9.078146965,
+      "purchasing_power": 28.72628726287263,
+      "pobtot": 1261.0,
+      "oportunidad": "\ud83d\udd0d Potencial por explorar"
+    },
+    {
+      "seccion_id": "0446",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 75.62388591800357,
+      "connectivity_index": 41.31245339299031,
+      "education_level": 8.95632879,
+      "purchasing_power": 32.43847874720358,
+      "pobtot": 1561.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0258",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 75.31639928698752,
+      "connectivity_index": 46.07329842931937,
+      "education_level": 9.565524017,
+      "purchasing_power": 36.64921465968586,
+      "pobtot": 1115.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0993",
+      "nombre_zona": "Zonas Rurales con Alto Rezago",
+      "macro_zona": "Interior del Estado",
+      "growth_potential": 75.22727272727272,
+      "connectivity_index": 41.00801832760596,
+      "education_level": 9.126097884,
+      "purchasing_power": 25.085910652920962,
+      "pobtot": 1009.0,
+      "oportunidad": "\ud83d\udd0d Potencial por explorar"
+    },
+    {
+      "seccion_id": "0473",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 74.99108734402851,
+      "connectivity_index": 42.97597657549744,
+      "education_level": 9.930334197,
+      "purchasing_power": 37.9916150928329,
+      "pobtot": 15834.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    },
+    {
+      "seccion_id": "0508",
+      "nombre_zona": "Centro y Colonias Densas",
+      "macro_zona": "Zona Metropolitana de M\u00e9rida",
+      "growth_potential": 74.87076648841355,
+      "connectivity_index": 42.62203626220363,
+      "education_level": 9.424523736,
+      "purchasing_power": 38.15899581589958,
+      "pobtot": 4269.0,
+      "oportunidad": "\u2728 Poder adquisitivo en desarrollo"
+    }
+  ],
+  "social_hooks": [
+    {
+      "caption": "\u00a1Polo Din\u00e1mico (Alto Nivel Educ est\u00e1 que arde! \ud83d\ude80\u26a1\ufe0f\ud83d\udd25\ud83d\udca5\n\n\u2022 \ud83d\udc98 17% m\u00e1s solteros que el promedio\n\u2022 \ud83d\udcb0 Top 0% en poder adquisitivo\n\u2022 \ud83d\udc8e Score Beyo: 85/100\n\n\u00bfInversi\u00f3n o estilo de vida? \ud83e\udd14\n\nDatos: INEGI 2020",
+      "hashtags": "#YucatanInmobiliario #MeridaRealEstate #InversionYucatan #BeyoTech #ZonasJoya #DatosReales",
+      "story_hook": "\ud83d\uddfa\ufe0f Polo Din\u00e1mico (Alto Nivel Educ\n\ud83d\udc98 17% m\u00e1s solteros que el promedio",
+      "fire_level": 6,
+      "zona": "Polo Din\u00e1mico (Alto Nivel Educ"
+    },
+    {
+      "caption": "\u00a1Polo Din\u00e1mico (Alto Nivel Educ est\u00e1 que arde! \ud83d\ude80\u26a1\ufe0f\ud83d\udd25\ud83d\udca5\n\n\u2022 \ud83d\udcb0 Top 0% en poder adquisitivo\n\u2022 \ud83d\udc8e Score Beyo: 84/100\n\u2022 \ud83c\udf93 Escolaridad: 14.3 a\u00f1os (nivel universitario)\n\n\u00bfInversi\u00f3n o estilo de vida? \ud83e\udd14\n\nDatos: INEGI 2020",
+      "hashtags": "#YucatanInmobiliario #MeridaRealEstate #InversionYucatan #BeyoTech #ZonasJoya #DatosReales",
+      "story_hook": "\ud83d\uddfa\ufe0f Polo Din\u00e1mico (Alto Nivel Educ\n\ud83d\udcb0 Top 0% en poder adquisitivo",
+      "fire_level": 5,
+      "zona": "Polo Din\u00e1mico (Alto Nivel Educ"
+    },
+    {
+      "caption": "\u00a1Polo Din\u00e1mico (Alto Nivel Educ est\u00e1 que arde! \ud83d\ude80\u26a1\ufe0f\ud83d\udd25\ud83d\udca5\n\n\u2022 \ud83d\udc98 21% m\u00e1s solteros que el promedio\n\u2022 \ud83d\udcb0 Top 0% en poder adquisitivo\n\u2022 \ud83d\udc8e Score Beyo: 83/100\n\n\u00bfInversi\u00f3n o estilo de vida? \ud83e\udd14\n\nDatos: INEGI 2020",
+      "hashtags": "#YucatanInmobiliario #MeridaRealEstate #InversionYucatan #BeyoTech #ZonasJoya #DatosReales",
+      "story_hook": "\ud83d\uddfa\ufe0f Polo Din\u00e1mico (Alto Nivel Educ\n\ud83d\udc98 21% m\u00e1s solteros que el promedio",
+      "fire_level": 6,
+      "zona": "Polo Din\u00e1mico (Alto Nivel Educ"
+    }
+  ]
+}

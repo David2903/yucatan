@@ -69,6 +69,15 @@ test('Buscador por teclado, nueva capa, orden y enlace reproducible', async ({ p
   await expect(page.locator('.primary-stat strong')).toHaveText('90.34%');
 });
 
+test('Un municipio con una sola sección aún permite elegir otra zona para comparar', async ({ page }) => {
+  await page.goto('/#nivel=secciones&zona=0765');
+  await expect(page.locator('#summary')).toContainText('Quintana Roo · Yucatán');
+  await page.locator('#compare').click();
+  await expect(page.locator('#first option:checked')).toHaveText('Quintana Roo, Yuc. · 0765');
+  await expect(page.locator('#second')).not.toHaveValue('0765');
+  await expect(page.locator('#comparison-rows')).toContainText('976');
+});
+
 test('Tabla filtrada, descarga CSV y vuelta al mapa', async ({ page }) => {
   await page.goto('/');
   await page.locator('#show-table').click();
@@ -179,7 +188,12 @@ test.describe('Móvil', () => {
     await page.locator('#search').fill('merida');
     await page.locator('#result-0').tap();
     await expect(page.locator('h1')).toHaveText('Mérida');
+    await expect(page.locator('#legend .scale')).toBeHidden();
+    await page.locator('.legend-title').tap();
+    await expect(page.locator('#legend .scale')).toBeVisible();
+    await page.locator('.legend-title').tap();
     await page.locator('#home').tap();
+    await expect(page.locator('#legend .scale')).toBeVisible();
     await expect(page.locator('#summary')).toContainText('51.63%');
   });
 
@@ -187,6 +201,7 @@ test.describe('Móvil', () => {
     await page.goto('/#nivel=secciones&zona=0254&vista=tabla&indicador=pct_internet');
     await expect(page.locator('#rows tr')).toHaveCount(473);
     await page.locator('#compare').tap();
+    await expect(page.locator('#second')).toHaveValue('0643');
     const first = page.locator('#comparison-rows tbody tr').first();
     await expect(first).toContainText('Viviendas con internet');
     await expect(first).toContainText('90.34%');

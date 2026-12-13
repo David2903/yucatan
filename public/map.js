@@ -39,7 +39,7 @@ function drawLabels(map, layer, cities) {
   if (zoom < STREET_ZOOM) {
     const count = zoom > 9.4 ? cities.length : width < 600 ? 6 : zoom < 8 ? 10 : 17;
     for (const city of cities.slice(0, count)) {
-      add(city.lat, city.lon, city.nombre_municipio, city.id === '050' ? 'capital' : 'city');
+      add(city.lat, city.lon, label(city), city.id === '050' ? 'capital' : 'city');
     }
     if (width >= 600) places.forEach((place) => add(...place));
   }
@@ -89,6 +89,15 @@ export function createMap(context, municipalities, onPick) {
   let polygons, key, scale, selected;
   const byId = new Map();
   const legend = document.querySelector('#legend');
+  const mobile = matchMedia('(max-width: 760px)');
+  let compact = false;
+
+  function adjustLegend() {
+    const detail = mobile.matches && (Boolean(selected) || map.getZoom() > 8);
+    // Respetar la elección manual hasta cambiar entre vista general y de detalle.
+    if (detail !== compact) legend.open = !detail;
+    compact = detail;
+  }
 
   function style(feature) {
     const value = feature.properties[key];
@@ -132,9 +141,10 @@ export function createMap(context, municipalities, onPick) {
     const side = Math.round(x * (selected ? 0.16 : 0.05));
     map.fitBounds(target.getBounds(), {
       paddingTopLeft: [side, Math.min(82, Math.round(y * 0.16))],
-      paddingBottomRight: [side, Math.min(104, Math.round(y * 0.2))],
+      paddingBottomRight: [side, mobile.matches ? 90 : Math.min(104, Math.round(y * 0.2))],
       maxZoom: selected ? 15 : 12, animate: false,
     });
+    adjustLegend();
   }
 
   function draw(rows, metric, level, focus, recenter) {
@@ -147,13 +157,18 @@ export function createMap(context, municipalities, onPick) {
       type: 'Feature', geometry: row.geometry, properties: row,
     })), { style, onEachFeature: bind, smoothFactor: 0.4, bubblingMouseEvents: false }).addTo(map);
     byId.get(selected)?.bringToFront();
-    legend.innerHTML = `<div class="legend-title">${metrics[key].label}<span>${metrics[key].unit?.trim() || ''}</span></div>
-      <div class="scale">${scale.labels.map((text, i) => `<div><i style="background:${scale.colors[i]}"></i>${text}</div>`).join('')}</div>`;
+    legend.querySelector('.legend-name').textContent = metrics[key].label;
+    legend.querySelector('.legend-unit').textContent = metrics[key].unit?.trim() || '';
+    legend.querySelector('.scale').innerHTML = scale.labels.map((text, i) =>
+      `<div><i style="background:${scale.colors[i]}"></i>${text}</div>`).join('');
     if (recenter) fit();
   }
 
   map.on('moveend', () => drawLabels(map, labels, cities));
-  map.on('zoomend', () => polygons?.setStyle(style));
+  map.on('zoomend', () => {
+    polygons?.setStyle(style);
+    adjustLegend();
+  });
   new ResizeObserver(() => {
     if (map.getContainer().offsetWidth) {
       map.invalidateSize({ animate: false });

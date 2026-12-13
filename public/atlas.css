@@ -40,7 +40,7 @@ button {
 }
 button:disabled { cursor: default; opacity: .55; }
 button:hover { color: white; }
-button:focus-visible, a:focus-visible, select:focus-visible {
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
@@ -330,8 +330,13 @@ h1 { font-size: 33px; line-height: 1.16; margin: 7px 0 4px; letter-spacing: -1.3
 .north { position: absolute; top: 93px; right: 36px; font-size: 12px; font-weight: 750; color: #dcecf8; text-align: center; text-shadow: 0 1px 5px #040b13; }
 .north svg { display: block; filter: drop-shadow(0 2px 5px #050e19); }
 #legend { position: absolute; bottom: 28px; left: 24px; width: min(346px, calc(100% - 114px)); padding: 16px 18px 14px; }
-.legend-title { display: flex; justify-content: space-between; font-size: 13px; font-weight: 630; }
-.legend-title span { color: var(--muted); font-weight: 500; }
+.legend-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 630; cursor: pointer; }
+.legend-title::-webkit-details-marker { display: none; }
+.legend-unit { margin-left: auto; color: var(--muted); font-weight: 500; }
+.legend-title .icon { width: 14px; height: 14px; color: var(--muted); }
+#legend[open] .legend-short, #legend:not([open]) :is(.legend-name, .legend-unit) { display: none; }
+#legend:not([open]) { width: fit-content; padding: 11px 14px; }
+#legend:not([open]) .icon { transform: rotate(180deg); }
 .scale { display: flex; gap: 2px; margin-top: 12px; font-size: 11px; font-weight: 520; color: #bacadd; }
 .scale div { flex: 1; }
 .scale i { display: block; height: 9px; margin-bottom: 6px; }

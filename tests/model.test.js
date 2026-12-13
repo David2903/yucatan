@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { asCsv, format, joinData, matches, scaleFor, sorted } from '../public/model.js';
+import { asCsv, closestPeer, format, joinData, label, matches, scaleFor, sorted } from '../public/model.js';
 
 const read = (name) => JSON.parse(readFileSync(`public/data/${name}.json`));
 const municipal = read('municipios');
@@ -41,6 +41,18 @@ test('Búsqueda insensible a acentos y claves con ceros iniciales', () => {
   assert.ok(matches(section, '0254'));
   assert.ok(matches(section, '#254'));
   assert.ok(!matches(section, 'Valladolid'));
+  const quintanaRoo = data.secciones.find((r) => r.id === '0765');
+  assert.equal(quintanaRoo.municipio_id, '060');
+  assert.equal(label(quintanaRoo), 'Quintana Roo, Yuc. · 0765');
+  assert.ok(asCsv([quintanaRoo], data).includes('"Quintana Roo","060","0765"'));
+});
+
+test('La sugerencia del comparador se basa en viviendas o habitantes, no en el valor máximo', () => {
+  const a = { id: 'a', pobtot: 1000, viviendas: 300 };
+  const b = { id: 'b', pobtot: 1010, viviendas: 451 };
+  const c = { id: 'c', pobtot: 1200, viviendas: 305 };
+  assert.equal(closestPeer(a, [a, b, c], 'pct_internet'), c);
+  assert.equal(closestPeer(a, [a, b, c], 'total'), b);
 });
 
 test('Los ceros y los cambios negativos se ordenan y pintan, las ausencias no', () => {

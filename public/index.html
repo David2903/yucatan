@@ -88,7 +88,15 @@
             <button id="zoom-out" aria-label="Alejar" title="Alejar"><svg class="icon"><use href="./vendor/icons.svg#minus"/></svg></button>
           </div>
         </div>
-        <div class="float" id="legend"></div>
+        <details class="float" id="legend" open>
+          <summary class="legend-title">
+            <span class="legend-short">Leyenda</span>
+            <span class="legend-name"></span>
+            <span class="legend-unit"></span>
+            <svg class="icon" aria-hidden="true"><use href="./vendor/icons.svg#chevron-down"/></svg>
+          </summary>
+          <div class="scale"></div>
+        </details>
       </div>
       <div id="table-view" hidden>
         <div class="table-header">

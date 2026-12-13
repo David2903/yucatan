@@ -1,4 +1,4 @@
-import { asCsv, joinData, label, matches, metrics, month, normalize, number, sorted } from './model.js';
+import { asCsv, closestPeer, joinData, label, matches, metrics, month, normalize, number, sorted } from './model.js';
 import { createMap } from './map.js';
 import { breakdown, choices, icon, keysFor, renderComparison, renderTable, summary, text } from './views.js';
 
@@ -189,9 +189,12 @@ function searchKey(event) {
 
 function openComparison() {
   const { selected, rows } = context();
-  const first = selected || sorted(rows, state.metric)[0];
-  const second = sorted(rows, state.metric).find((r) => r.id !== first.id)
-    || data[state.level].find((r) => r.id !== first.id);
+  const ranked = sorted(rows, state.metric);
+  const first = selected || ranked[0];
+  // Con una selección, sugerir un territorio de tamaño similar dentro del mismo ámbito.
+  // Si el municipio solo tiene una sección, ampliar la búsqueda al resto del estado.
+  const second = !selected && ranked[1] ? ranked[1]
+    : closestPeer(first, rows.length > 1 ? rows : data[state.level], state.metric);
   $('#compare-title').textContent = `Comparar ${state.level}`;
   const options = sorted(data[state.level], 'nombre', true)
     .map((r) => `<option value="${r.id}">${text(label(r))}</option>`).join('');

@@ -46,7 +46,12 @@ export function month(iso) {
 }
 
 export const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
-export const label = (row) => row.nombre_zona || row.nombre_municipio;
+
+export function label(row) {
+  // El municipio 060 comparte su nombre con el estado vecino. El CSV conserva el nombre del ITER.
+  const name = row.nombre_municipio === 'Quintana Roo' ? 'Quintana Roo, Yuc.' : row.nombre_municipio;
+  return row.seccion_id ? `${name} · ${row.seccion_id}` : name;
+}
 
 export function matches(row, query) {
   const term = normalize(query);
@@ -62,6 +67,13 @@ export function sorted(rows, key, ascending = false) {
     if (!Number.isFinite(b[key])) return -1;
     return (ascending ? a[key] - b[key] : b[key] - a[key]) || byName;
   });
+}
+
+export function closestPeer(first, candidates, metric) {
+  const housing = ['viviendas', 'pct_internet', 'pct_pc', 'pct_celular', 'pct_autos'];
+  const base = housing.includes(metric) ? 'viviendas' : 'pobtot';
+  const distance = (row) => Math.abs(row[base] - first[base]);
+  return candidates.filter((row) => row.id !== first.id).sort((a, b) => distance(a) - distance(b))[0];
 }
 
 const sectorKeys = Object.keys(sectors);

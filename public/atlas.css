@@ -122,7 +122,7 @@ main {
 .search-box:focus-within { border-color: var(--mint); box-shadow: 0 0 0 3px #5ff4cc13; }
 .search-box input { font-size: 14px; color: var(--ink); outline: none; flex: 1; height: 100%; min-width: 0; }
 .search-box input::placeholder { color: #98a8bb; }
-kbd { border: 1px solid #3b4b60; border-radius: 5px; width: 21px; text-align: center; font: 12px/21px inherit; }
+kbd { border: 1px solid #3b4b60; border-radius: 5px; width: 21px; text-align: center; font: 12px/21px "DM Sans", sans-serif; }
 .search-box:focus-within kbd, .search-box:has(button:not([hidden])) kbd { display: none; }
 #suggestions {
   position: absolute;
@@ -280,6 +280,7 @@ h1 { font-size: 33px; line-height: 1.16; margin: 7px 0 4px; letter-spacing: -1.3
 #stage.expanded { position: fixed; inset: 0; z-index: 10; }
 #map-view, #map { position: absolute; inset: 0; }
 #map { background: #0a1725; z-index: 0; font-family: inherit; }
+.leaflet-streets-pane { filter: grayscale(1) invert(1) contrast(.92) brightness(1.15) sepia(.4) hue-rotate(165deg); }
 #map::after {
   position: absolute;
   content: "";
@@ -337,9 +338,9 @@ h1 { font-size: 33px; line-height: 1.16; margin: 7px 0 4px; letter-spacing: -1.3
 .scale div:first-child i { border-radius: 3px 0 0 3px; }
 .scale div:last-child i { border-radius: 0 3px 3px 0; }
 .scale div:last-child { text-align: right; }
-#map .leaflet-control-attribution { color: #92a8bb; background: #0e1927be; padding: 2px 8px; font-size: 10px; }
+#map .leaflet-control-attribution { color: #afc2d4; background: #0e1927eb; padding: 2px 8px; font-size: 11px; }
 #map .leaflet-control-attribution a { color: #b4cedf; }
-#map .leaflet-control-scale { margin: 0 23px 16px; }
+#map .leaflet-control-scale { margin: 0 23px 21px; }
 #map .leaflet-control-scale-line { border: solid #91a8bb; border-width: 0 1px 1px; background: none; color: #b3c7d7; text-shadow: 0 0 5px #001320; text-align: center; padding: 0 5px 3px; }
 .leaflet-marker-pane { pointer-events: none; }
 .place span {
@@ -435,21 +436,28 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
 #loading { inset: 0; gap: 15px; background: var(--surface); color: var(--muted); flex-direction: column; padding: 20px; }
 #message { bottom: 22px; left: 50%; transform: translateX(-50%); background: #192b3c; box-shadow: 0 10px 26px #0004; border: 1px solid #385363; padding: 13px 18px; border-radius: 10px; font-weight: 550; }
 
-@media (max-height: 860px) and (min-width: 761px) {
-  :root { --header: 64px; }
-  .finder { padding-top: 19px; }
-  .search-box { height: 41px; }
-  .summary-title { padding: 19px 0 16px; }
-  h1 { font-size: 30px; margin: 4px 0 3px; }
-  .primary-stat { padding: 14px 18px; }
-  .primary-stat strong { font-size: 37px; margin: 6px 0 8px; }
-  .secondary-stats button { padding: 11px 14px; }
+@media (max-height: 980px) and (min-width: 761px) {
+  :root {
+    --header: clamp(60px, 7.55dvh, 72px);
+    --panel-space: clamp(14px, 5dvh - 24px, 24px);
+  }
+  .finder { padding-top: var(--panel-space); }
+  .search-box { height: clamp(39px, 4.9dvh, 45px); }
+  .summary-title { padding: var(--panel-space) 0 calc(var(--panel-space) - 2px); }
+  h1 { font-size: clamp(29px, 3.5dvh, 33px); margin: 4px 0 3px; }
+  .primary-stat { padding: calc(var(--panel-space) * .8) 18px; }
+  .primary-stat strong { font-size: clamp(36px, 4.3dvh, 42px); margin: 6px 0 7px; }
+  .secondary-stats { margin-top: 10px; }
+  .secondary-stats button { padding: calc(var(--panel-space) * .6) 14px; }
   .secondary-stats strong { margin: 4px 0 1px; }
-  #breakdown { margin: 19px 0 14px; padding-top: 17px; }
-  .ranking { margin: 6px -8px; }
-  .ranking button { min-height: 41px; }
+  #breakdown { margin: var(--panel-space) 0 calc(var(--panel-space) * .8); padding-top: calc(var(--panel-space) * .9); }
+  .ranking { margin: calc(var(--panel-space) / 3) -8px; }
+  .ranking button { min-height: calc(23px + var(--panel-space)); }
   .rank-row { gap: 4px; }
-  .sources-link { padding: 13px 0; }
+  .sources-link { padding: min(18px, var(--panel-space) - 4px) 0; }
+}
+@media (max-height: 820px) and (min-width: 761px) {
+  #legend { width: min(316px, calc(100% - 106px)); padding: 12px 14px; bottom: 22px; }
 }
 @media (max-width: 1020px) {
   :root { --sidebar: 318px; --padding: 18px; }
@@ -506,13 +514,13 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
   #choices { max-height: min(58dvh, 285px); }
   #choices button { padding-block: 12px; }
   .north, #map .leaflet-control-scale { display: none; }
-  #legend { left: 10px; bottom: 12px; width: min(290px, calc(100% - 76px)); padding: 9px 10px; }
+  #legend { left: 10px; bottom: 18px; width: min(290px, calc(100% - 76px)); padding: 9px 10px; }
   .legend-title { font-size: 11px; }
   .scale { font-size: 9px; margin-top: 6px; }
   .scale i { height: 6px; margin-bottom: 4px; }
   .map-buttons { right: 10px; bottom: 28px; gap: 6px; }
   .map-buttons button { width: 34px; height: 34px; }
-  #map .leaflet-control-attribution { font-size: 8px; padding-block: 0; }
+  #map .leaflet-control-attribution { font-size: 10px; padding-block: 0; }
   .place span { font-size: 10px; -webkit-text-stroke-width: 2px; }
   .place .capital { font-size: 13px; }
   .place .capital::before { width: 6px; height: 6px; }

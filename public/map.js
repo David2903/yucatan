@@ -1,6 +1,7 @@
 import { format, label, metrics, scaleFor } from './model.js';
 
 const L = window.L;
+const STREET_ZOOM = 10.5;
 const places = [
   [21.69, -89.7, 'Golfo de México', 'sea'],
   [19.67, -90.03, 'Campeche', 'region'],
@@ -17,12 +18,12 @@ function drawLabels(map, layer, cities) {
   layer.clearLayers();
   const { x: width, y: height } = map.getSize();
   const zoom = map.getZoom();
-  const small = width < 600;
+  const small = matchMedia('(max-width: 760px)').matches;
   const used = [];
   function add(lat, lon, name, type) {
     const p = map.latLngToContainerPoint([lat, lon]);
     const center = ['sea', 'region'].includes(type);
-    const w = name.length * (center ? 11 : small ? 5.8 : 7.4) + 16;
+    const w = name.length * (center ? 11 : small ? 5.8 : 7.4) + (type === 'capital' ? 30 : 16);
     const x = center ? p.x - w / 2 : p.x;
     if (x < 2 || x + w > width - 4 || p.y < 18 || p.y > height - 22) return;
     if (used.some((a) => Math.abs(p.y - a.y) < (small ? 22 : 32) && x < a.end && x + w + 14 > a.x)) return;
@@ -35,12 +36,12 @@ function drawLabels(map, layer, cities) {
       interactive: false, keyboard: false,
     }).addTo(layer);
   }
-  if (zoom < 11) {
-    const count = zoom > 9.4 ? cities.length : small ? 6 : zoom < 8 ? 10 : 17;
+  if (zoom < STREET_ZOOM) {
+    const count = zoom > 9.4 ? cities.length : width < 600 ? 6 : zoom < 8 ? 10 : 17;
     for (const city of cities.slice(0, count)) {
       add(city.lat, city.lon, city.nombre_municipio, city.id === '050' ? 'capital' : 'city');
     }
-    if (!small) places.forEach((place) => add(...place));
+    if (width >= 600) places.forEach((place) => add(...place));
   }
 }
 
@@ -61,12 +62,12 @@ function background(map, context) {
 
   // Calles opcionales al acercarse. El mapa estatal y los datos son locales.
   L.control.attribution({ prefix: false }).addAttribution('INE · INEGI · Natural Earth').addTo(map);
-  const streets = L.tileLayer('https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    pane: 'streets', maxZoom: 18, keepBuffer: 1,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/attributions">CARTO</a>',
+  const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    pane: 'streets', minZoom: 11, maxZoom: 18, keepBuffer: 1, updateWhenIdle: true,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   });
   map.on('zoomend', () => {
-    if (map.getZoom() >= 10.5) streets.addTo(map);
+    if (map.getZoom() >= STREET_ZOOM) streets.addTo(map);
     else streets.remove();
   });
   L.control.scale({ imperial: false, position: 'bottomright', maxWidth: 90 }).addTo(map);
@@ -92,7 +93,7 @@ export function createMap(context, municipalities, onPick) {
   function style(feature) {
     const value = feature.properties[key];
     const active = selected === feature.properties.id;
-    const close = map.getZoom() >= 10.5;
+    const close = map.getZoom() >= STREET_ZOOM;
     return {
       fillColor: Number.isFinite(value) ? scale.colors[scale.index(value)] : '#596576',
       fillOpacity: close ? (map.getZoom() > 13 ? 0.34 : 0.52) : 0.95,

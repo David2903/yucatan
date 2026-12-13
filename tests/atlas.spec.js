@@ -8,7 +8,7 @@ const total = number(releases.actual.estatal.total);
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
   // La navegación y los cálculos no dependen de las teselas de calle.
-  await page.route('https://basemaps.cartocdn.com/**', (route) => route.abort());
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
 });
 
 test('Mapa estatal y ranking', async ({ page }) => {
@@ -109,19 +109,29 @@ test('Ante un directorio ausente el censo sigue disponible', async ({ page }) =>
   await expect(page.locator('#choices [data-key="total"]')).toHaveCount(0);
 });
 
-test('Móvil: mapa estatal sin desborde y capas accesibles', async ({ browser }) => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test('Portátil: el ranking y el acceso a la tabla quedan a la vista', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('Yucatán');
-  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
-  await page.locator('#layer').tap();
-  await page.locator('#choices [data-key="pct_internet"]').tap();
-  await expect(page.locator('#legend')).toContainText('Viviendas con internet');
-  await page.locator('#search').fill('merida');
-  await page.locator('#result-0').tap();
-  await expect(page.locator('h1')).toHaveText('Mérida');
-  await page.locator('#home').tap();
-  await expect(page.locator('#summary')).toContainText('51.63%');
+  await expect(page.locator('.ranking')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-table]')).toBeInViewport({ ratio: 1 });
+});
+
+test.describe('Móvil', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('Mapa estatal sin desborde y capas accesibles', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toHaveText('Yucatán');
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
+    await page.locator('#layer').tap();
+    await page.locator('#choices [data-key="pct_internet"]').tap();
+    await expect(page.locator('#legend')).toContainText('Viviendas con internet');
+    await page.locator('#search').fill('merida');
+    await page.locator('#result-0').tap();
+    await expect(page.locator('h1')).toHaveText('Mérida');
+    await page.locator('#home').tap();
+    await expect(page.locator('#summary')).toContainText('51.63%');
+  });
 });
 
 test('El componente de Streamlit sirve el mismo atlas', async ({ page }) => {

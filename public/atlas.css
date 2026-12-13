@@ -380,6 +380,7 @@ h1 { font-size: 33px; line-height: 1.16; margin: 7px 0 4px; letter-spacing: -1.3
 #table-view { height: 100%; padding: 100px 24px 18px; display: flex; flex-direction: column; background: #0d1621; }
 .table-header { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 18px; }
 .table-header h2 { font-size: 25px; margin-bottom: 3px; }
+#all-sections { margin-bottom: 5px; }
 .table-header .search-box { height: 39px; width: 220px; }
 #result-count { color: var(--muted); font-size: 13px; }
 .table-scroll { border: 1px solid var(--line); border-radius: 12px; overflow: auto; flex: 1; background: var(--surface); }
@@ -432,6 +433,7 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
 #comparison-rows { overflow: auto; }
 #comparison-rows th, #comparison-rows td { padding: 12px 10px; }
 #comparison-rows tbody th { white-space: normal; }
+#comparison-rows tbody tr:first-child { background: #182b36; }
 #message, #loading { position: fixed; display: flex; align-items: center; justify-content: center; text-align: center; z-index: 20; }
 #loading { inset: 0; gap: 15px; background: var(--surface); color: var(--muted); flex-direction: column; padding: 20px; }
 #message { bottom: 22px; left: 50%; transform: translateX(-50%); background: #192b3c; box-shadow: 0 10px 26px #0004; border: 1px solid #385363; padding: 13px 18px; border-radius: 10px; font-weight: 550; }
@@ -546,8 +548,9 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
   .compare-selects { gap: 9px; }
   .compare-selects label { gap: 5px; }
   .compare-selects select { font-size: 13px; }
-  #comparison-rows th, #comparison-rows td { padding: 9px 4px; font-size: 11px; white-space: normal; }
-  #comparison-rows th:first-child { max-width: 108px; overflow-wrap: anywhere; }
+  #comparison-rows table { table-layout: fixed; }
+  #comparison-rows th, #comparison-rows td { padding: 10px 4px; font-size: 12px; white-space: normal; }
+  #comparison-rows th:first-child { width: max(108px, 34%); }
 }
 @media (max-width: 370px) {
   .brand { font-size: 16px; }
@@ -556,6 +559,8 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
   #layer .icon:first-child { display: none; }
   .segmented button { padding-inline: 5px; }
   .secondary-stats button { padding-inline: 10px; }
+  #comparison-rows th, #comparison-rows td { font-size: 11px; padding-inline: 2px; }
+  #comparison-rows th:first-child { width: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

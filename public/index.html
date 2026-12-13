@@ -92,7 +92,13 @@
       </div>
       <div id="table-view" hidden>
         <div class="table-header">
-          <div><h2 id="table-title"></h2><span id="result-count" aria-live="polite"></span></div>
+          <div>
+            <button id="all-sections" class="back" hidden>
+              <svg class="icon"><use href="./vendor/icons.svg#arrow-left"/></svg>Todo Yucatán
+            </button>
+            <h2 id="table-title"></h2>
+            <span id="result-count" aria-live="polite"></span>
+          </div>
           <div class="search-box">
             <svg class="icon"><use href="./vendor/icons.svg#filter"/></svg>
             <input type="search" id="filter" placeholder="Filtrar tabla" aria-label="Filtrar tabla">
@@ -117,7 +123,7 @@
         <label><span>A</span><select id="first" aria-label="Zona A"></select></label>
         <label><span>B</span><select id="second" aria-label="Zona B"></select></label>
       </div>
-      <div id="comparison-rows"></div>
+      <div id="comparison-rows" tabindex="0" aria-label="Diferencias por indicador"></div>
       <p id="comparison-note"></p>
     </div>
   </dialog>

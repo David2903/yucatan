@@ -200,6 +200,7 @@ function openComparison() {
   $('#second').value = second.id;
   updateComparison();
   $('#comparison').showModal();
+  $('#comparison-rows').scrollTop = 0;
 }
 
 function updateComparison() {
@@ -207,7 +208,7 @@ function updateComparison() {
   const b = data[state.level].find((r) => r.id === $('#second').value);
   for (const option of $('#first').options) option.disabled = option.value === b.id;
   for (const option of $('#second').options) option.disabled = option.value === a.id;
-  renderComparison(data, a, b);
+  renderComparison(data, a, b, state.metric);
 }
 
 function download() {
@@ -286,6 +287,7 @@ function bind() {
   };
   $('#explore').onclick = () => navigate({ table: false });
   $('#show-table').onclick = () => navigate({ table: true });
+  $('#all-sections').onclick = () => navigate({ id: '', parent: '' });
   $('#compare').onclick = openComparison;
   $('#first').onchange = $('#second').onchange = updateComparison;
   $('#expand').onclick = () => toggleExpanded(!$('#stage').classList.contains('expanded'));

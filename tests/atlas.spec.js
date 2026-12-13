@@ -182,6 +182,21 @@ test.describe('Móvil', () => {
     await page.locator('#home').tap();
     await expect(page.locator('#summary')).toContainText('51.63%');
   });
+
+  test('Comparar el indicador elegido y salir de la tabla de un municipio', async ({ page }) => {
+    await page.goto('/#nivel=secciones&zona=0254&vista=tabla&indicador=pct_internet');
+    await expect(page.locator('#rows tr')).toHaveCount(473);
+    await page.locator('#compare').tap();
+    const first = page.locator('#comparison-rows tbody tr').first();
+    await expect(first).toContainText('Viviendas con internet');
+    await expect(first).toContainText('90.34%');
+    await expect(first).toContainText('pp');
+    await page.locator('#comparison [data-close]').tap();
+    await page.locator('#all-sections').tap();
+    await expect(page.locator('#rows tr')).toHaveCount(1122);
+    await expect(page.locator('#table-title')).toHaveText('Yucatán');
+    await expect(page.locator('#all-sections')).toBeHidden();
+  });
 });
 
 test('El componente de Streamlit sirve el mismo atlas', async ({ page }) => {

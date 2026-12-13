@@ -8,6 +8,7 @@ export function text(value) {
 }
 
 export const keysFor = (data) => Object.keys(metrics).filter((k) => data.current || !metrics[k].denue);
+const priorityKeys = (data, metric) => [metric, ...keysFor(data).filter((k) => k !== metric)];
 
 export function choices(data, metric) {
   const items = (denue) => keysFor(data)
@@ -25,6 +26,7 @@ function change(delta) {
 }
 
 function note(data, row, key) {
+  if (!Number.isFinite(row[key])) return 'Sin información suficiente para este indicador';
   if (key === 'cambio') return `${month(data.previous)} → ${month(data.current)} · cambio neto`;
   if (metrics[key].denue) return `${change(row[key] - row.previous[key])} vs. ${month(data.previous)}`;
   if (key === 'pct_internet') return `${number(row.con_internet)} de ${number(row.viviendas)} viviendas · 2020`;
@@ -43,7 +45,7 @@ export function summary({ data, level, metric, selected, scope, rows }) {
   const subtitle = section ? `${text(row.nombre_municipio)} · Yucatán`
     : `${current ? 'Municipio' : `${data.municipios.length} municipios`} <span>·</span> ${number(count)} ${count === 1 ? 'sección' : 'secciones'}`;
   const extra = ['pobtot', 'pct_internet', data.current ? 'total' : 'escolaridad'].filter((k) => k !== metric).slice(0, 2);
-  const unit = metrics[metric].unit || '';
+  const unit = Number.isFinite(row[metric]) ? metrics[metric].unit || '' : '';
   const value = format(metric, row[metric]);
   const numeric = unit && value.endsWith(unit) ? value.slice(0, -unit.length) : value;
   const context = selected && level === 'secciones' ? `Volver a ${scope ? text(scope.nombre_municipio) : 'secciones'}` : 'Todo Yucatán';
@@ -98,10 +100,11 @@ export function breakdown({ data, metric, selected, rows, level, rankAsc }) {
 }
 
 export function renderTable({ data, metric, level, scope, sortKey, ascending }, rows) {
-  const keys = ['nombre', metric, ...keysFor(data).filter((k) => k !== metric)];
+  const keys = ['nombre', ...priorityKeys(data, metric)];
   const unit = level === 'municipios' ? 'Municipio' : 'Sección';
+  document.querySelector('#all-sections').hidden = !scope;
   document.querySelector('#table-title').textContent = scope?.nombre_municipio || 'Yucatán';
-  document.querySelector('#result-count').textContent = `${number(rows.length)} resultados`;
+  document.querySelector('#result-count').textContent = rows.length === 1 ? '1 resultado' : `${number(rows.length)} resultados`;
   document.querySelector('#head').innerHTML = `<tr>${keys.map((k) => {
     const active = k === sortKey;
     const direction = ascending ? 'ascending' : 'descending';
@@ -120,12 +123,13 @@ function footnote(data) {
   return `${data.current ? `DENUE: ${month(data.current)} vs. ${month(data.previous)} · ` : ''}Censo de Población y Vivienda 2020`;
 }
 
-export function renderComparison(data, a, b) {
-  const keys = keysFor(data);
+export function renderComparison(data, a, b, metric) {
+  const keys = priorityKeys(data, metric);
+  const delta = (k) => Number.isFinite(a[k]) && Number.isFinite(b[k]) ? a[k] - b[k] : null;
   document.querySelector('#comparison-rows').innerHTML = `<table>
     <thead><tr><th>Indicador</th><th>A</th><th>B</th><th>A − B</th></tr></thead>
     <tbody>${keys.map((k) => `<tr><th scope="row">${metrics[k].label}</th>
       <td>${format(k, a[k])}</td><td>${format(k, b[k])}</td>
-      <td>${format(k, a[k] - b[k], true)}</td></tr>`).join('')}</tbody></table>`;
+      <td>${format(k, delta(k), true)}</td></tr>`).join('')}</tbody></table>`;
   document.querySelector('#comparison-note').textContent = `${footnote(data)}. Las diferencias de porcentajes se expresan en puntos porcentuales (pp).`;
 }

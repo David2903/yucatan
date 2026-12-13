@@ -207,7 +207,7 @@ def export_map_hd(
         
         fig.text(
             0.02, 0.02,
-            'Datos: INEGI 2020',
+            'Datos históricos: INEGI 2010',
             ha='left',
             va='bottom',
             fontsize=10,

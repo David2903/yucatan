@@ -1,7 +1,8 @@
 """
 Yucatán Análisis - Core Data Engine
 ====================================
-High-performance geospatial data engine for socioeconomic analysis of Yucatán.
+Historical (2010) GeoParquet for the original notebooks and ML models.
+For the 2020 census and current DENUE, use src.load_atlas.
 
 This module provides:
 - Optimized loading of GeoParquet and GeoJSON files
@@ -127,8 +128,8 @@ class YucatanAnalytics:
         gdf = self._gdf
         
         # Safe division helper
-        def safe_div(a, b, default=0):
-            return (a / b.replace(0, 1)).fillna(default)
+        def safe_div(a, b):
+            return a / b.where(b > 0)
         
         # 💘 Single Density: % of 12+ population that is single
         if 'p12ym_solt' in gdf.columns and 'p_12ymas' in gdf.columns:
@@ -425,15 +426,9 @@ class YucatanAnalytics:
         """
         self.load_data()
         
-        # Check if we have municipio column
-        mun_cols = [c for c in self._gdf.columns if 'mun' in c.lower() or 'macro' in c.lower()]
-        
-        if not mun_cols:
-            return self._gdf
-        
-        mun_col = mun_cols[0]
-        mask = self._gdf[mun_col].str.lower().str.contains(municipio.lower(), na=False)
-        
+        catalog = pd.read_csv(self.raw_dir / "censo_2020_municipios.csv", index_col="MUN")
+        names = self._gdf["municipio"].map(catalog.NOM_MUN)
+        mask = names.str.contains(municipio, case=False, regex=False, na=False)
         return self._gdf[mask]
     
     def get_top_sections(self, indicator: str, n: int = 10, ascending: bool = False) -> pd.DataFrame:
@@ -476,7 +471,8 @@ class YucatanAnalytics:
         """
         self.load_data()
         
-        output_path = output_path or (self.base_dir / 'public' / 'data' / 'yucatan_viral.json')
+        # No sobrescribir las capas de 2020 del atlas con la serie histórica.
+        output_path = output_path or (self.base_dir / 'exports' / 'secciones_2010.json')
         output_path.parent.mkdir(parents=True, exist_ok=True)
         
         # Select columns for web

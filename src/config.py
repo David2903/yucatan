@@ -23,6 +23,9 @@ PARQUET_PATH = PROCESSED_DIR / "atlas_socioeconomico_final.geoparquet"
 GEOJSON_PATH = RAW_DIR / "seccion.json"
 METADATA_PATH = RAW_DIR / "info.xlsx"
 WEB_JSON_PATH = PUBLIC_DIR / "yucatan_viral.json"
+MUNICIPALITIES_PATH = PUBLIC_DIR / "municipios.json"
+DENUE_PATH = PUBLIC_DIR / "denue.json"
+SECTIONS_PATH = RAW_DIR / "yucatan" / "SECCION.shp"
 
 # =============================================================================
 # BRAND COLORS (Beyo Tech)

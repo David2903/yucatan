@@ -1,0 +1,2 @@
+public/data/*.json linguist-generated=true
+public/vendor/** linguist-vendored=true

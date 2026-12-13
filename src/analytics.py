@@ -486,7 +486,7 @@ class SocioeconomicAnalyzer:
             main_hook = hooks[0]
             caption = f"¡{zona} está que arde! {fire}\n\n"
             caption += "\n".join([f"• {h}" for h in hooks[:3]])
-            caption += f"\n\n¿Inversión o estilo de vida? 🤔\n\nDatos: INEGI 2020"
+            caption += "\n\n¿Inversión o estilo de vida? 🤔\n\nDatos históricos: INEGI 2010"
         else:
             caption = f"📍 {zona}: Una zona con potencial por descubrir. ¿La conoces?"
         

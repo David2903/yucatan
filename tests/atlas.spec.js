@@ -191,6 +191,10 @@ test.describe('Móvil', () => {
     await expect(first).toContainText('Viviendas con internet');
     await expect(first).toContainText('90.34%');
     await expect(first).toContainText('pp');
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.locator('#comparison-rows :is(th, td)').evaluateAll((cells) =>
+      cells.filter((cell) => cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent));
+    expect(overflow).toEqual([]);
     await page.locator('#comparison [data-close]').tap();
     await page.locator('#all-sections').tap();
     await expect(page.locator('#rows tr')).toHaveCount(1122);

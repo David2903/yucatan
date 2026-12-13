@@ -550,7 +550,7 @@ dialog::backdrop { background: #020914b8; backdrop-filter: blur(4px); }
   .compare-selects select { font-size: 13px; }
   #comparison-rows table { table-layout: fixed; }
   #comparison-rows th, #comparison-rows td { padding: 10px 4px; font-size: 12px; white-space: normal; }
-  #comparison-rows th:first-child { width: max(108px, 34%); }
+  #comparison-rows th:first-child { width: 36%; }
 }
 @media (max-width: 370px) {
   .brand { font-size: 16px; }

@@ -74,6 +74,7 @@ function background(map, context) {
 
 export function createMap(context, municipalities, onPick) {
   const map = L.map('map', {
+    center: [20.58, -88.89], zoom: 8,
     zoomControl: false, attributionControl: false, preferCanvas: true,
     minZoom: 6, maxZoom: 18, zoomSnap: 0.05, zoomDelta: 0.75, wheelPxPerZoomLevel: 110,
     maxBounds: [[18.1, -92.3], [23, -85.6]], maxBoundsViscosity: 0.85,
@@ -147,7 +148,7 @@ export function createMap(context, municipalities, onPick) {
     byId.get(selected)?.bringToFront();
     legend.innerHTML = `<div class="legend-title">${metrics[key].label}<span>${metrics[key].unit?.trim() || ''}</span></div>
       <div class="scale">${scale.labels.map((text, i) => `<div><i style="background:${scale.colors[i]}"></i>${text}</div>`).join('')}</div>`;
-    if (recenter || map.getZoom() === undefined) fit();
+    if (recenter) fit();
   }
 
   map.on('moveend', () => drawLabels(map, labels, cities));

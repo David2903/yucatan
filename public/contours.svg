@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 245 148" fill="none" stroke="#49e1bd" stroke-width=".8">
+  <defs>
+    <path id="line" d="M10 164c6-57 21-35 39-64S45 44 83 37s40-8 52-52 60-74 91-110"/>
+    <g id="group">
+      <use xlink:href="#line"/>
+      <use xlink:href="#line" transform="translate(7 3)"/>
+      <use xlink:href="#line" transform="translate(14 6)"/>
+      <use xlink:href="#line" transform="translate(21 9)"/>
+      <use xlink:href="#line" transform="translate(28 12)"/>
+      <use xlink:href="#line" transform="translate(35 15)"/>
+    </g>
+  </defs>
+  <use xlink:href="#group" transform="translate(0 -9)"/>
+  <use xlink:href="#group" transform="translate(42 9)"/>
+  <use xlink:href="#group" transform="translate(84 27)"/>
+  <use xlink:href="#group" transform="translate(126 45)"/>
+  <use xlink:href="#group" transform="translate(168 63)"/>
+  <use xlink:href="#group" transform="translate(210 81)"/>
+</svg>

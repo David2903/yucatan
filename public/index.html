@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="Explora los establecimientos, la población y la conectividad de Yucatán por municipio y sección electoral con datos del INEGI.">
+  <title>Atlas Yucatán · Inteligencia territorial</title>
+  <link rel="icon" href="./atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <script src="./vendor/leaflet.js" defer></script>
+  <script src="./atlas.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand" id="home" aria-label="Atlas Yucatán, volver al inicio">
+      <img src="./atlas.svg" alt="" width="36" height="36">
+      <span>Atlas <b>Yucatán</b></span>
+    </a>
+    <nav aria-label="Vistas">
+      <button id="explore" aria-pressed="true"><svg class="icon"><use href="./vendor/icons.svg#map"/></svg>Mapa</button>
+      <button id="show-table" aria-pressed="false"><svg class="icon"><use href="./vendor/icons.svg#table-2"/></svg>Tabla</button>
+      <button id="compare" aria-haspopup="dialog"><svg class="icon"><use href="./vendor/icons.svg#columns-2"/></svg>Comparar</button>
+    </nav>
+    <div class="actions">
+      <button class="status" data-sources title="Fuentes y actualización" aria-haspopup="dialog">
+        <span class="dot"></span><span id="edition">INEGI</span>
+        <svg class="icon"><use href="./vendor/icons.svg#info"/></svg>
+      </button>
+      <button class="primary" id="download" aria-label="Exportar CSV" title="Exportar CSV">
+        <svg class="icon"><use href="./vendor/icons.svg#download"/></svg><span>Exportar CSV</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="finder">
+      <div class="search-box">
+        <svg class="icon"><use href="./vendor/icons.svg#search"/></svg>
+        <input id="search" role="combobox" aria-label="Buscar municipio o sección" aria-expanded="false"
+          aria-controls="suggestions" aria-autocomplete="list" placeholder="Buscar municipio o sección" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+        <button aria-label="Borrar búsqueda" id="clear" hidden><svg class="icon"><use href="./vendor/icons.svg#x"/></svg></button>
+      </div>
+      <div id="suggestions" role="listbox" aria-label="Territorios" hidden></div>
+    </div>
+    <aside class="panel" aria-label="Resumen del territorio" tabindex="-1">
+      <section id="summary"></section>
+      <section id="breakdown"></section>
+      <button class="sources-link" data-sources aria-haspopup="dialog">
+        <svg class="icon"><use href="./vendor/icons.svg#database"/></svg>Fuentes y metodología
+        <svg class="icon"><use href="./vendor/icons.svg#arrow-up-right"/></svg>
+      </button>
+    </aside>
+
+    <section id="stage" aria-label="Explorador territorial">
+      <div class="toolbar">
+        <div id="layer-control" class="float">
+          <button aria-expanded="false" aria-controls="choices" id="layer">
+            <svg class="icon"><use href="./vendor/icons.svg#layers"/></svg>
+            <span id="layer-label">Establecimientos</span>
+            <svg class="icon"><use href="./vendor/icons.svg#chevron-down"/></svg>
+          </button>
+          <div class="float" id="choices" role="group" aria-label="Indicador del mapa" hidden></div>
+        </div>
+        <div class="segmented float" role="group" aria-label="Nivel del mapa">
+          <button data-level="municipios" aria-pressed="true">Municipios</button>
+          <button data-level="secciones" aria-pressed="false">Secciones</button>
+        </div>
+      </div>
+      <div id="map-view">
+        <div id="map" aria-label="Mapa de Yucatán. También puedes elegir una zona con el buscador o la tabla."></div>
+        <div class="north" aria-hidden="true">
+          N<svg width="20" height="23" viewBox="0 0 20 23"><path fill="currentColor" d="M10 1 19 22 10 17 1 22z"/><path fill="#627a90" d="M10 1 19 22 10 17z"/></svg>
+        </div>
+        <div class="map-buttons">
+          <div class="float">
+            <button id="expand" aria-label="Ampliar mapa" title="Ampliar mapa"><svg class="icon"><use href="./vendor/icons.svg#maximize"/></svg></button>
+          </div>
+          <div class="float">
+            <button id="center" aria-label="Centrar mapa" title="Centrar mapa"><svg class="icon"><use href="./vendor/icons.svg#locate-fixed"/></svg></button>
+          </div>
+          <div class="float">
+            <button id="zoom-in" aria-label="Acercar" title="Acercar"><svg class="icon"><use href="./vendor/icons.svg#plus"/></svg></button>
+            <button id="zoom-out" aria-label="Alejar" title="Alejar"><svg class="icon"><use href="./vendor/icons.svg#minus"/></svg></button>
+          </div>
+        </div>
+        <div class="float" id="legend"></div>
+      </div>
+      <div id="table-view" hidden>
+        <div class="table-header">
+          <div><h2 id="table-title"></h2><span id="result-count" aria-live="polite"></span></div>
+          <div class="search-box">
+            <svg class="icon"><use href="./vendor/icons.svg#filter"/></svg>
+            <input type="search" id="filter" placeholder="Filtrar tabla" aria-label="Filtrar tabla">
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table aria-labelledby="table-title"><thead id="head"></thead><tbody id="rows"></tbody></table>
+          <p class="empty" id="empty" hidden>No hay resultados. Prueba otro municipio o número de sección.</p>
+        </div>
+        <p id="table-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="comparison" aria-labelledby="compare-title">
+    <div class="dialog-header">
+      <h2 id="compare-title">Comparar territorios</h2>
+      <button data-close aria-label="Cerrar"><svg class="icon"><use href="./vendor/icons.svg#x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="compare-selects">
+        <label><span>A</span><select id="first" aria-label="Zona A"></select></label>
+        <label><span>B</span><select id="second" aria-label="Zona B"></select></label>
+      </div>
+      <div id="comparison-rows"></div>
+      <p id="comparison-note"></p>
+    </div>
+  </dialog>
+
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="dialog-header">
+      <h2 id="sources-title">Fuentes y metodología</h2>
+      <button data-close aria-label="Cerrar"><svg class="icon"><use href="./vendor/icons.svg#x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <h3>Directorio de establecimientos</h3>
+      <div id="release-info"></div>
+      <p>El cambio es la diferencia entre los registros de dos ediciones del DENUE. Puede incluir correcciones y cambios de ubicación; no es un conteo de aperturas ni una previsión de ventas.</p>
+      <p>Los municipios usan la clave del directorio. Las secciones se asignan por coordenadas sobre los polígonos electorales, por lo que sus sumas pueden diferir. Los sectores se agrupan según el SCIAN.</p>
+      <a href="https://www.inegi.org.mx/app/descarga/?ti=6" target="_blank" rel="noopener">Consultar el DENUE del INEGI ↗</a>
+      <h3>Censo de Población y Vivienda 2020</h3>
+      <p>Los totales estatal y municipales son del ITER. Los de las secciones proceden de las Estadísticas Censales a Escalas Geoelectorales 2020. Son cortes históricos, no estimaciones actuales.</p>
+      <p>Los porcentajes de equipamiento usan viviendas particulares habitadas con características registradas. La participación económica y la soltería se calculan sobre personas de 12 años o más; la ocupación, sobre la población económicamente activa (PEA). Escolaridad en años para población de 15 años o más.</p>
+      <a href="https://www.inegi.org.mx/programas/ccpv/2020/" target="_blank" rel="noopener">Consultar el Censo 2020 ↗</a>
+      <h3>Mapa y actualizaciones</h3>
+      <p>Los colores indican intervalos del indicador elegido. La leyenda muestra el inicio de cada intervalo. La densidad usa el área de los polígonos electorales antes de simplificarlos.</p>
+      <p>El repositorio consulta el DENUE cada semana. El visor revisa la copia publicada cada 30 minutos mientras está visible y conserva los datos en pantalla si falla la conexión.</p>
+      <button class="secondary" id="refresh"><svg class="icon"><use href="./vendor/icons.svg#refresh-cw"/></svg>Revisar datos publicados</button>
+      <p id="refresh-result" role="status"></p>
+    </div>
+  </dialog>
+
+  <div id="message" role="status" hidden></div>
+  <div id="loading" role="status">
+    <img src="./atlas.svg" width="43" height="43" alt="">
+    <span id="loading-text">Cargando el atlas…</span>
+    <button class="primary" id="retry" hidden>Volver a intentar</button>
+    <noscript>Activa JavaScript para consultar el atlas.</noscript>
+  </div>
+</body>
+</html>

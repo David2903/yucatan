@@ -26,6 +26,8 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(municipal.loc["050", "pobtot"], 995_129)
         self.assertEqual(municipal.loc["013", "nombre_municipio"], "Conkal")
         self.assertEqual(local.loc["0254", "pobtot"], 17_022)
+        # Estas claves no estaban en el Excel de 2010 y figuraban con ceros en el GeoParquet.
+        self.assertEqual(local.loc["1130":"1133", "pobtot"].tolist(), [1958, 5, 16, 1290])
         self.assertEqual((local.pct_internet == 0).sum(), 8)
         for frame in (municipal, local):
             self.assertEqual(frame.pobtot.sum(), state["pobtot"])

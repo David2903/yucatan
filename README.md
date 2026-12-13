@@ -108,6 +108,10 @@ Los notebooks, `YucatanAnalytics` y `SocioeconomicAnalyzer` conservan el GeoParq
 histórico del **Censo 2010**. Sus índices exploratorios no son predicciones de inversión.
 `export_for_web()` escribe por defecto en `exports/secciones_2010.json`, separado del visor.
 
+No uses el GeoParquet histórico para sumar la población estatal: el cruce original
+omitió las secciones 0733, 0751 y 0823 (320 personas) y rellenó con ceros las 1130–1133,
+ausentes en el Excel de 2010. La capa de 2020 tiene datos propios para las 1,122 secciones.
+
 ## Pruebas
 
 Con el entorno Python activo y Node.js 22:

@@ -1,0 +1,45 @@
+name: Validar atlas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Datos, visor y Streamlit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Instalar dependencias
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          npm ci
+      - name: Comprobar que las capas y los recursos publicados se pueden reproducir
+        run: |
+          python scripts/procesar_datos.py
+          npm run vendor
+          git diff --exit-code --stat -- public/data public/vendor
+      - name: Probar los cálculos y el actualizador sin consultar al INEGI
+        run: |
+          python -m unittest discover -s tests -v
+          npm test
+      - name: Probar el visor web y el componente de Streamlit
+        env:
+          ATLAS_STREAMLIT: "1"
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run test:e2e

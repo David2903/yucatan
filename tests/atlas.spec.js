@@ -204,8 +204,8 @@ test.describe('Móvil', () => {
 });
 
 test('El componente de Streamlit sirve el mismo atlas', async ({ page }) => {
-  test.skip(!process.env.STREAMLIT_URL, 'Establece STREAMLIT_URL para probar también el servidor Python.');
-  await page.goto(process.env.STREAMLIT_URL);
+  test.skip(process.env.ATLAS_STREAMLIT !== '1', 'Usa ATLAS_STREAMLIT=1 para probar también el servidor Python.');
+  await page.goto('http://127.0.0.1:8501/');
   const frame = page.frameLocator('iframe[title$="atlas_yucatan"]');
   await expect(frame.locator('.primary-stat strong')).toHaveText(total, { timeout: 15000 });
   await expect(frame.locator('.capital')).toBeVisible();

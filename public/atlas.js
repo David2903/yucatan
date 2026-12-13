@@ -4,15 +4,21 @@ import { breakdown, choices, icon, keysFor, renderComparison, renderTable, summa
 
 const $ = (selector) => document.querySelector(selector);
 const INTERVAL = 30 * 60_000;
+const streamlit = window.parent !== window && location.pathname.includes('/component/');
+// El sitio estático publicado recibe nuevos cortes aunque el hosting no vuelva a desplegar.
+// En desarrollo HTTP y Streamlit el propio servidor entrega el archivo actualizado.
+const published = !streamlit && location.protocol === 'https:' && $('meta[name="atlas-denue"]')?.content;
 const state = {
   level: 'municipios', id: '', parent: '', metric: 'total', table: false,
   rankAsc: false, sortKey: 'total', ascending: false,
 };
-let municipalities, sections, data, map, noticeTimer, lastCheck = 0;
+let municipalities, sections, data, map, noticeTimer, revision, refreshTimer, nextCheck;
 let results = [], activeResult = -1;
 
-async function fetchData(file) {
-  const response = await fetch(`./data/${file}.json`, { cache: 'no-cache', signal: AbortSignal.timeout(20_000) });
+async function fetchData(file, source) {
+  const response = await fetch(source || `./data/${file}.json`, {
+    cache: 'no-cache', signal: AbortSignal.timeout(20_000), referrerPolicy: 'no-referrer',
+  });
   if (!response.ok) throw new Error(`No se pudo cargar ${file}`);
   return response.json();
 }
@@ -309,22 +315,34 @@ function updateStatus(failed) {
     Hay ${number(data.missing)} registros fuera de los polígonos, incluidos solo en los totales municipales y estatal.</p>` : '';
 }
 
+function scheduleCheck() {
+  clearTimeout(refreshTimer);
+  if (document.hidden) return;
+  const remaining = nextCheck - Date.now();
+  if (remaining <= 0) refresh();
+  else refreshTimer = setTimeout(scheduleCheck, remaining);
+}
+
 async function refresh(manual = false) {
   if ($('#refresh').disabled || document.hidden) return;
-  lastCheck = Date.now();
   $('#refresh').disabled = true;
   $('#refresh-result').textContent = 'Revisando…';
   try {
-    const release = await fetchData('denue');
+    const release = await fetchData('denue', published);
     if (!release || (data.current && release.actual.fecha < data.current)) throw new Error('Corte obsoleto');
-    const next = joinData(municipalities, sections, release);
-    const changed = next.current !== data.current;
-    data = next;
+    const payload = JSON.stringify(release);
+    // El INEGI puede corregir cifras sin cambiar la fecha. No interrumpir la tabla si nada cambió.
+    if (payload !== revision) {
+      data = joinData(municipalities, sections, release);
+      revision = payload;
+      render();
+      if ($('#comparison').open) updateComparison();
+      $('#refresh-result').textContent = 'Directorio actualizado.';
+      if (!manual) notify('Se actualizó el directorio de establecimientos.');
+    } else {
+      $('#refresh-result').textContent = 'La edición publicada es la misma.';
+    }
     updateStatus(false);
-    render();
-    if ($('#comparison').open) updateComparison();
-    $('#refresh-result').textContent = changed ? 'Nueva edición cargada.' : 'La edición publicada es la misma.';
-    if (changed && !manual) notify('Se actualizó el directorio de establecimientos.');
   } catch {
     updateStatus(true);
     const message = 'No se pudo consultar el DENUE. Se conservan los datos en pantalla.';
@@ -332,6 +350,8 @@ async function refresh(manual = false) {
     if (!manual) notify(message);
   } finally {
     $('#refresh').disabled = false;
+    nextCheck = Date.now() + INTERVAL;
+    scheduleCheck();
   }
 }
 
@@ -345,24 +365,24 @@ async function start() {
   sections = local;
   try {
     data = joinData(municipal, local, denue);
+    revision = JSON.stringify(denue);
   } catch {
     data = joinData(municipal, local, null);
   }
-  if (!data.current) notify('DENUE no disponible. Puedes consultar el Censo 2020.');
+  if (!data.current && !published) notify('DENUE no disponible. Puedes consultar el Censo 2020.');
   readLink();
   updateStatus(!data.current);
   map = createMap(background, data.municipios, select);
   render(true);
   bind();
   $('#loading').hidden = true;
-  lastCheck = Date.now();
-  const check = () => { if (Date.now() - lastCheck >= INTERVAL) refresh(); };
-  setInterval(check, INTERVAL);
-  document.addEventListener('visibilitychange', check);
+  nextCheck = published ? 0 : Date.now() + INTERVAL;
+  document.addEventListener('visibilitychange', scheduleCheck);
+  scheduleCheck();
 }
 
 // El mismo directorio público funciona como componente local de Streamlit.
-if (window.parent !== window && location.pathname.includes('/component/')) {
+if (streamlit) {
   window.parent.postMessage({ isStreamlitMessage: true, type: 'streamlit:componentReady', apiVersion: 1 }, location.origin);
 }
 start().catch((error) => {

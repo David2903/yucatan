@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101720">
+  <meta name="atlas-denue" content="https://raw.githubusercontent.com/David2903/yucatan/main/public/data/denue.json">
   <meta name="description" content="Explora los establecimientos, la población y la conectividad de Yucatán por municipio y sección electoral con datos del INEGI.">
   <title>Atlas Yucatán · Inteligencia territorial</title>
   <link rel="icon" href="./atlas.svg" type="image/svg+xml">
@@ -138,7 +139,7 @@
       <a href="https://www.inegi.org.mx/programas/ccpv/2020/" target="_blank" rel="noopener">Consultar el Censo 2020 ↗</a>
       <h3>Mapa y actualizaciones</h3>
       <p>Los colores indican intervalos del indicador elegido. La leyenda muestra el inicio de cada intervalo. La densidad usa el área de los polígonos electorales antes de simplificarlos.</p>
-      <p>El repositorio consulta el DENUE cada semana. El visor revisa la copia publicada cada 30 minutos mientras está visible y conserva los datos en pantalla si falla la conexión.</p>
+      <p>El repositorio consulta el DENUE cada semana. El visor revisa la copia publicada cada 30 minutos mientras está visible y conserva los datos en pantalla si falla la conexión. La fecha del directorio corresponde al corte del INEGI, no a la última consulta.</p>
       <button class="secondary" id="refresh"><svg class="icon"><use href="./vendor/icons.svg#refresh-cw"/></svg>Revisar datos publicados</button>
       <p id="refresh-result" role="status"></p>
     </div>

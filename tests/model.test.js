@@ -20,10 +20,18 @@ test('El atlas distingue Censo 2020 y DENUE sin perder cobertura', () => {
   assert.doesNotMatch(asCsv(census.municipios, census), /DENUE|undefined/);
 });
 
-test('Una actualización parcial no se puede combinar con el censo', () => {
-  const bad = structuredClone(releases);
-  delete bad.actual.secciones['0254'];
-  assert.throws(() => joinData(municipal, sections, bad));
+test('Rechaza cortes incompletos, fechas inválidas, campos ajenos y sectores que no cuadran', () => {
+  for (const change of [
+    (s) => { delete s.secciones['0254']; },
+    (s) => { s.fecha = '2027-02-30'; },
+    (s) => { s.municipios['050'].nombre_municipio = 'Otro'; },
+    (s) => { s.estatal.comercio++; s.estatal.otros--; },
+    (s) => { s.sin_seccion++; },
+  ]) {
+    const bad = structuredClone(releases);
+    change(bad.actual);
+    assert.throws(() => joinData(municipal, sections, bad));
+  }
   assert.throws(() => joinData(municipal, sections, { actual: releases.anterior, anterior: releases.actual }));
 });
 

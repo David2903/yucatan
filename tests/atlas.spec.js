@@ -5,6 +5,13 @@ import { month, number } from '../public/model.js';
 const releases = JSON.parse(readFileSync('public/data/denue.json'));
 const total = number(releases.actual.estatal.total);
 
+function nextEdition() {
+  const next = structuredClone(releases);
+  next.anterior = releases.actual;
+  next.actual.fecha = `${Number(releases.actual.fecha.slice(0, 4)) + 1}-05-20`;
+  return next;
+}
+
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => { throw error; });
   // La navegación y los cálculos no dependen de las teselas de calle.
@@ -86,9 +93,7 @@ test('Se actualiza sin recargar ni perder la zona; un error conserva el corte', 
   await page.clock.install();
   await page.goto('/#zona=050');
   await expect(page.locator('h1')).toHaveText('Mérida');
-  const next = structuredClone(releases);
-  next.anterior = releases.actual;
-  next.actual.fecha = `${Number(releases.actual.fecha.slice(0, 4)) + 1}-05-20`;
+  const next = nextEdition();
   await page.route('**/data/denue.json', (route) => route.fulfill({ json: next }));
   await page.clock.fastForward(30 * 60 * 1000 + 1);
   await expect(page.locator('#edition')).toContainText(month(next.actual.fecha));
@@ -100,6 +105,46 @@ test('Se actualiza sin recargar ni perder la zona; un error conserva el corte', 
   await expect(page.locator('#edition')).toContainText(month(next.actual.fecha));
 });
 
+test('Una copia estática HTTPS recibe el corte de main sin redesplegar y nunca retrocede', async ({ page }) => {
+  // Simular un sitio publicado con la copia del repositorio como origen independiente.
+  await page.route('https://atlas.test/**', async (route) => {
+    const response = await page.request.get(new URL(route.request().url()).pathname);
+    await route.fulfill({ response });
+  });
+  let remote = nextEdition();
+  await page.route('https://raw.githubusercontent.com/David2903/yucatan/main/public/data/denue.json',
+    (route) => route.fulfill({ json: remote, headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await page.goto('https://atlas.test/#indicador=cambio');
+  const current = month(remote.actual.fecha);
+  await expect(page.locator('#edition')).toContainText(current);
+  await expect(page.locator('.primary-stat strong')).toHaveText('0');
+  remote = releases;
+  await page.locator('.status').click();
+  await page.locator('#refresh').click();
+  await expect(page.locator('#refresh-result')).toContainText('Se conservan');
+  await expect(page.locator('#edition')).toContainText(current);
+});
+
+test('Detecta correcciones con la misma fecha y no reinicia la tabla sin cambios', async ({ page }) => {
+  await page.goto('/#vista=tabla');
+  await expect(page.locator('#rows tr')).toHaveCount(106);
+  const table = page.locator('.table-scroll');
+  await table.evaluate((el) => { el.scrollTop = 400; });
+  await page.locator('.status').click();
+  await page.locator('#refresh').click();
+  await expect(page.locator('#refresh-result')).toContainText('la misma');
+  expect(await table.evaluate((el) => el.scrollTop)).toBe(400);
+  const { actual, anterior } = structuredClone(releases);
+  for (const row of [actual.estatal, actual.municipios['050'], actual.secciones['0254']]) {
+    row.total++;
+    row.comercio++;
+  }
+  await page.route('**/data/denue.json', (route) => route.fulfill({ json: { actual, anterior } }));
+  await page.locator('#refresh').click();
+  await expect(page.locator('#refresh-result')).toContainText('actualizado');
+  await expect(page.locator('.primary-stat strong')).toHaveText(number(actual.estatal.total));
+});
+
 test('Ante un directorio ausente el censo sigue disponible', async ({ page }) => {
   await page.route('**/data/denue.json', (route) => route.abort());
   await page.goto('/');
@@ -107,6 +152,11 @@ test('Ante un directorio ausente el censo sigue disponible', async ({ page }) =>
   await expect(page.locator('.primary-stat strong')).toHaveText('2,320,898');
   await page.locator('#layer').click();
   await expect(page.locator('#choices [data-key="total"]')).toHaveCount(0);
+  await page.route('**/data/denue.json', (route) => route.fulfill({ json: releases }));
+  await page.locator('.status').click();
+  await page.locator('#refresh').click();
+  await expect(page.locator('#edition')).toContainText(month(releases.actual.fecha));
+  await expect(page.locator('#choices [data-key="total"]')).toHaveCount(1);
 });
 
 test('Portátil: el ranking y el acceso a la tabla quedan a la vista', async ({ page }) => {

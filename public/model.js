@@ -64,22 +64,39 @@ export function sorted(rows, key, ascending = false) {
   });
 }
 
+const sectorKeys = Object.keys(sectors);
+
+function checkCounts(record) {
+  // Solo se incorporan conteos al censo; un corte externo no puede sustituir nombres ni claves.
+  if (!record || Object.keys(record).length !== sectorKeys.length + 1
+      || !sectorKeys.every((k) => Number.isSafeInteger(record[k]) && record[k] >= 0)
+      || !Number.isSafeInteger(record.total)
+      || record.total !== sectorKeys.reduce((sum, k) => sum + record[k], 0)) {
+    throw new Error('Conteos del DENUE inválidos');
+  }
+}
+
 function checkRelease(snapshot, municipalities, sections) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot?.fecha) || !Number.isInteger(snapshot.sin_seccion)
+  checkCounts(snapshot?.estatal);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.fecha)
+      || new Date(snapshot.fecha).toISOString().slice(0, 10) !== snapshot.fecha
+      || snapshot.estatal.total < 100_000 || !Number.isInteger(snapshot.sin_seccion)
       || snapshot.sin_seccion < 0 || snapshot.sin_seccion > snapshot.estatal.total * 0.01) {
     throw new Error('Metadatos del DENUE inválidos');
   }
   for (const [level, layer] of [['municipios', municipalities], ['secciones', sections]]) {
-    let total = 0;
+    const totals = Object.fromEntries(sectorKeys.map((k) => [k, 0]));
+    if (Object.keys(snapshot[level]).length !== layer.features.length) throw new Error('Cobertura incompleta');
     for (const { id } of layer.features) {
       const record = snapshot[level][id];
-      const values = Object.keys(sectors).map((key) => record?.[key]);
-      if (!values.every((v) => Number.isSafeInteger(v) && v >= 0)
-        || record.total !== values.reduce((a, b) => a + b, 0)) throw new Error('DENUE incompleto');
-      total += record.total;
+      checkCounts(record);
+      for (const k of sectorKeys) totals[k] += record[k];
     }
-    if (level === 'secciones') total += snapshot.sin_seccion;
-    if (!total || total !== snapshot.estatal.total) throw new Error('Cobertura del DENUE inválida');
+    const missing = level === 'secciones' ? snapshot.sin_seccion : 0;
+    if (sectorKeys.some((k) => totals[k] > snapshot.estatal[k])
+        || sectorKeys.reduce((sum, k) => sum + totals[k], missing) !== snapshot.estatal.total) {
+      throw new Error('Cobertura del DENUE inválida');
+    }
   }
 }
 
@@ -87,7 +104,7 @@ export function joinData(municipalities, sections, denue) {
   if (denue) {
     checkRelease(denue.actual, municipalities, sections);
     checkRelease(denue.anterior, municipalities, sections);
-    if (denue.actual.fecha <= denue.anterior.fecha) throw new Error('Cortes no comparables');
+    if (denue.actual.fecha.slice(0, 7) <= denue.anterior.fecha.slice(0, 7)) throw new Error('Cortes no comparables');
   }
   function combine(props, current, previous) {
     if (!current) return props;
